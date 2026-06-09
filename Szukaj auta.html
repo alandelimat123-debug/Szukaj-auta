@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7YP96SZF7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-F7YP96SZF7');
+</script>
+
+<meta charset="UTF-8">
+<title>Ankieta</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: black;
+}
+main{
+    background-color: rgb(29, 22, 75);
+    margin: 20px;
+    padding: 20px;
+    color: greenyellow;
+    font-size: 20px;
+}
+
+header{
+    text-align: center;
+    font-size: 40px;
+    background-image: linear-gradient(90deg,black,darkslateblue,blueviolet);
+    color: greenyellow;
+    font-weight: bold;
+    border: 5px greenyellow inset;
+    padding: 10px;
+}
+p:hover{
+    text-decoration: underline;
+}
+
+.error{
+    color: yellow;
+    font-weight: bold;
+}
+.error:hover{
+    text-decoration: none;
+}
+#wynik{
+    margin-top:20px;
+    padding:10px;
+    border:1px solid black;
+    width:320px;
+    background-color: white;
+    color: black;
+    
+}
+</style>
+
+</script>
+
+</head>
+
+<body>
+<main>
+    <header>Wyszukiwarka samochodów</header>
+    
+    <form id="ankieta">
+        <p>
+        <label for="marka">Marka</label>
+        <input type="text" id="marka">
+        </p>
+
+        <p>
+        <label for="model">Model</label>
+        <input type="text" id="model">
+        </p>
+
+        <p>
+        <label for="pojemnosc">Pojemność</label>
+        <input type="text" id="pojemnosc">
+        cm<sup>3</sup>
+        </p>
+
+        <p>
+        <label>Paliwo:</label>
+
+            <p>
+            <input type="radio" name="paliwo" id="benzyna" value="Benzyna">
+            <label for="benzyna">Benzyna</label>
+            </p>
+
+            <p>
+            <input type="radio" name="paliwo" id="on" value="ON">
+            <label for="on">ON</label>
+            </p>
+
+            <p>
+            <input type="radio" name="paliwo" id="elektryk" value="Elektryk">
+            <label for="elektryk">Elektryk</label>
+            </p>
+
+            <p>
+            <input type="radio" name="paliwo" id="hybryda" value="Hybryda">
+            <label for="hybryda">Hybryda</label>
+            </p>
+
+
+        </p>
+
+        <p>
+            <label for="przebieg">Przebieg</label>
+            <input type="text" id="przebieg">
+            tys. km
+        </p>
+
+        <p>
+            <label for="spalanie">Spalanie</label>
+            <input type="text" id="spalanie"> l/100 km
+        </p>
+
+        <p>
+            <label>Opcje:</label>
+            <p>
+                <input type="checkbox" name="opcje" id="klimatyzacja" value="Klimatyzacja">
+                <label for="klimatyzacja">Klimatyzacja</label>
+            </p>
+            <p>
+                <input type="checkbox" name="opcje" id="szyby" value="Podgrzewane szyby">
+                <label for="szyby">Podgrzewanie szyby</label>
+            </p>
+            <p>
+                <input type="checkbox" name="opcje" id="kamera" value="Kamera cofania">
+                <label for="kamera">Kamera cofania</label>
+            </p>
+            <p>
+                <input type="checkbox" name="opcje" id="system" value="System audio">
+                <label for="system">System audio</label>
+            </p>
+            <p>
+                <input type="checkbox" name="opcje" id="fotele" value="Podgrzewane fotele">
+                <label for="fotele">Podgrzewane fotele</label>
+            </p>
+        </p>
+
+        <p>
+            <label for="">Kolor</label>
+            <select id="kolor">
+                <option value="">Wybierz</option>
+                <option>Biały</option>
+                <option>Czarny</option>
+                <option>Szary</option>
+                <option>Czerwony</option>
+                <option>Niebieski</option>
+                <option>Inny</option>
+            </select>
+        </p>
+        <legend><input type="button" value="Szukaj" id="szukaj"></legend>
+        <fieldset>
+            <p id="komunikat" class="error"></p>
+        </fieldset>
+    </form>
+
+    <h3>Parametry wyszukiwania</h3>
+    <div id="wynik">
+
+    </div>
+    
+    <script>
+        
+    // Referencje
+
+    let szukaj = document.getElementById("szukaj")
+    let komunikat = document.getElementById("komunikat")
+
+    szukaj.addEventListener("click", e => {
+        let marka = document.getElementById("marka").value
+        let model = document.getElementById("model").value
+        let pojemnosc = document.getElementById("pojemnosc").value
+        let przebieg = document.getElementById("przebieg").value
+        let spalanie = document.getElementById("spalanie").value
+        let kolor = document.getElementById("kolor").value
+        let paliwo = document.querySelector('input[name="paliwo"]:checked')
+        let opcje = document.querySelectorAll('input[name="opcje"]:checked')
+    
+    // Walidacja
+
+    if (marka == "" || model == "" || pojemnosc == "" || przebieg == "" || spalanie == ""){
+        komunikat.innerHTML = "Wypełnij wszystkie pola tekstowe <br>"
+        return
+    }
+
+    if (isNaN(pojemnosc)){
+        komunikat.innerHTML = "Nieprawidłowy wpis w polu pojemność <br>"
+        return
+    }
+
+    if (isNaN(przebieg)){
+        komunikat.innerHTML = "Nieprawidłowy wpis w polu przebieg <br>"
+        return
+    }
+
+    if (isNaN(spalanie)){
+        komunikat.innerHTML = "Nieprawidłowy wpis w polu spalanie <br>"
+        return
+    }
+
+    pojemnosc = Number(pojemnosc)
+    if (pojemnosc <= 0){
+    komunikat.innerHTML = "Nieprawidłowa pojemność - wartość ma być dodatnia"
+    return
+    }
+
+    przebieg = Number(przebieg)
+    if (przebieg <= 0){
+    komunikat.innerHTML = "Nieprawidłowy przebieg - wartość ma być dodatnia"
+    return
+    }
+
+    spalanie = Number(spalanie)
+    if (spalanie <= 0){
+    komunikat.innerHTML = "Nieprawidłowe spalanie - wartość ma być dodatnia"
+    return
+    }
+
+    if (!paliwo) {
+        komunikat.innerHTML = "Wybierz rodzaj paliwa"
+        return
+    }
+    
+
+    if (opcje.length == 0){
+        komunikat.innerHTML = "Wybierz przynajmniej jedną opcje"
+        return
+    }
+
+    if (kolor == ""){
+        komunikat.innerHTML = "Wybierz kolor"
+        return
+    }
+
+    // Pobieranie danych
+    
+    let lista_opcji = []
+
+    opcje.forEach(el => {
+    lista_opcji.push(el.value)
+    })
+    
+
+    // Wyświetlanie danych
+
+    komunikat.innerHTML = ""
+    wynik.innerHTML =
+    "Marka: <b>" + marka + "</b><br>" +
+    "Model: <b>" + model + "</b><br>" +
+    "Pojemność: <b>" + pojemnosc + " cm<sup>3</sup>" + "</b><br>" +
+    "Paliwo: <b>" + paliwo.value + "</b><br>" +
+    "Przebieg: <b>" + przebieg + " tys. km" + "</b><br>" +
+    "Spalanie: <b>" + spalanie + " l/100km" + "</b><br>" +
+    "Opcje: <b>" + lista_opcji.join(", ") + "</b><br>" +
+    "Kolor: <b>" + kolor + "</b><br>"
+
+    })
+    </script>
+</main>
+</body>
+</html>
